@@ -391,3 +391,40 @@ img, video, iframe {
 .site-header nav a { white-space: nowrap; }
 .site-header nav a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
 .site-header nav a:focus-visible { outline: 2px solid var(--muted); outline-offset: 4px; }
+
+/* Literary journal layout */
+:root { --bg: #fff; --text: #202020; --muted: #666; --rule: #dedede; --max: 1060px; }
+.site-header { padding: 32px 0 0; border-bottom: 1px solid #222; }
+.site-header .wrap { display: block; }
+.site-header .name { display: block; text-align: center; width: 100%; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.2; letter-spacing: -.045em; margin-bottom: 24px; }
+.site-header nav { width: 100%; border-top: 1px solid var(--rule); justify-content: center; gap: 12px 30px; padding: 16px 0; font: 600 .76rem/1.5 Arial, sans-serif; text-transform: uppercase; letter-spacing: .09em; }
+.site-header nav a { color: #333; }
+main.wrap:not(.article-page) { max-width: 900px; }
+section:not(.hero) { padding: 42px 0; }
+main > section:first-child { border-top: 0; }
+main > section > h2 { font: 700 1.05rem/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid #222; padding-bottom: 12px; margin-bottom: 28px; }
+.eyebrow { font-family: Arial, sans-serif; letter-spacing: .09em; font-size: .72rem; }
+.book-entry { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 26px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.book-entry + .book-entry { margin-top: 0; }
+.book-entry h3 { font-size: clamp(1.3rem, 3vw, 1.85rem); font-weight: 600; }
+.book-entry p { margin-bottom: 8px; }
+.book-entry .book-author { font-size: 1.05rem; color: var(--muted); }
+.book-cover { display: block; width: 120px; height: auto; aspect-ratio: 2/3; object-fit: contain; object-position: top center; background: #f5f5f5; }
+.writing-link { padding: 0 0 22px; border-bottom: 1px solid var(--rule); }
+.writing-link h3 { font-size: 1.6rem; font-weight: 600; }
+.article-page { max-width: 760px; padding-top: 48px; }
+.article-page h1 { font-weight: 600; font-size: clamp(2.15rem,5.5vw,3.7rem); line-height: 1.09; }
+.article-page .lede { color: #333; font-weight: 500; border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 30px; }
+.article-byline { font: .78rem/1.5 Arial,sans-serif; color: var(--muted); margin: 0 0 22px; }
+.article-page > p:not(.eyebrow):not(.lede):not(.article-byline):not(.source-note) { line-height: 1.8; }
+@media (max-width: 600px) {
+ .site-header { padding-top: 22px; }
+ .site-header .name { margin-bottom: 18px; }
+ .site-header nav { gap: 10px 16px; font-size: .64rem; padding: 12px 0; }
+ .book-entry { grid-template-columns: 88px minmax(0,1fr); gap: 16px; }
+ .book-cover { width: 88px; }
+ .book-entry h3 { font-size: 1.25rem; }
+ .book-entry p { font-size: .95rem; }
+ .book-entry .eyebrow { font-size: .65rem; }
+ .article-page { padding-top: 32px; }
+}
