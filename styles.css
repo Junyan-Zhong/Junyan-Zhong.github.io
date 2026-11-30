@@ -386,3 +386,8 @@ img, video, iframe {
 .diary-page .note-card details {
   margin-top: 38px;
 }
+
+/* Consistent navigation */
+.site-header nav a { white-space: nowrap; }
+.site-header nav a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+.site-header nav a:focus-visible { outline: 2px solid var(--muted); outline-offset: 4px; }
