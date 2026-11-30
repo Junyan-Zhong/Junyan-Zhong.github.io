@@ -27,12 +27,12 @@
   <header class="site-header">
     <div class="wrap">
       <a class="name" href="index.html">Junyan Zhong</a>
-      <nav>
-        <a href="#reading">Reading</a>
-        <a href="#reviews">Reviews</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#reading">Reading</a>
+        <a href="index.html#reviews">Reviews</a>
         <a href="diary.html">Diary</a>
-        <a href="#law-school-days">Law School Days</a>
-        <a href="#correspondence">Correspondence</a>
+        <a href="law-school-days.html">Law School Days</a>
+        <a href="index.html#correspondence">Correspondence</a>
       </nav>
     </div>
   </header>
@@ -42,6 +42,7 @@
       <h2>Reading</h2>
       <article>
         <h3>Currently reading</h3>
+        <p><em>Giovanni’s Room</em>, James Baldwin</p>
         <p><em>Wittgenstein: The Duty of Genius</em>, Ray Monk</p>
         <p><em>Project Hail Mary</em>, Andy Weir</p>
       </article>
@@ -106,5 +107,15 @@
   <footer class="wrap">
     <p>© Junyan Zhong</p>
   </footer>
+  <script>
+    function updateNavigation() {
+      document.querySelectorAll('.site-header nav a').forEach(link => {
+        if (location.hash && link.getAttribute('href') === 'index.html' + location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', updateNavigation);
+    updateNavigation();
+  </script>
 </body>
 </html>
